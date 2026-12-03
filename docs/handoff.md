@@ -2,17 +2,15 @@
 
 ## 同一个起点，而不是三套独立仓库
 
-发给写代码的同学 **.bundle**（保留 main 与提交历史）；只看源码则发 **.zip**。两者内容来自同一个本地提交，不包含虚拟环境、数据库、聊天记录、微信附件或密钥。解压 zip 后不要各自 git init 再合并。
-
-收到 bundle 后，在存放项目的父目录执行（将路径换成收到的实际文件）：
+三位成员都从 GitHub 的 `main` 分支克隆，不要解压后另建仓库。仓库不包含虚拟环境、本地数据库、聊天记录、任务书原件或密钥。
 
 ~~~sh
-git clone -b main "路径/deskline-短SHA.bundle" ecommerce-agent
+git clone https://github.com/LJm224/ecommerce-agent.git
 cd ecommerce-agent
 git rev-parse --short HEAD
 ~~~
 
-核对 SHA 与发送方相同。从 bundle 克隆的 origin 指向本地文件，不能当共享远端使用。有团队仓库后由负责人统一分配地址，再自行设置远端；也可以先用 git format-patch main..HEAD 交换自己的改动。不要把数据库、依赖目录或个人环境提交给队友。
+克隆后从 `main` 建自己的功能分支。开始下一项任务前，先在 `main` 上执行 `git pull --ff-only`。需要推送分支的成员由仓库负责人开通写权限；没有写权限也可从公开仓库克隆。不要把数据库、依赖目录或个人环境提交给队友。
 
 ## 第一天
 
