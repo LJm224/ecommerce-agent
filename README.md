@@ -2,6 +2,8 @@
 
 三人毕设的开发起点，不是最终成品。一个 FastAPI 后端、一套 Vue 工作台、一个数据库；知识、对话、售后按业务分目录，各有可单独运行的测试。默认离线规则和模拟数据，不需要 LLM 或 Embedding 密钥。
 
+**收到交接包？** 先看[团队接手指南](docs/handoff.md)，从同一个 Git 提交创建分支。Windows 可运行 `scripts/bootstrap.ps1` 一次性准备依赖和种子库。
+
 ## 首次运行（本地热更新）
 
 从仓库根目录执行。需要 Python 3.12、Node.js 22.12+ 和 npm。以下为 Windows PowerShell；已有本项目虚拟环境时，可直接从数据库迁移开始。

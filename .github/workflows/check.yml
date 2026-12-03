@@ -13,7 +13,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: npm ci && npm run build
+      - run: npm ci && npm run format:check && npm run build
+        working-directory: web
+      - run: npx playwright install --with-deps chromium && npm run test:e2e
         working-directory: web
       - run: docker compose config --quiet
       - name: PostgreSQL integration smoke

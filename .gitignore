@@ -8,3 +8,7 @@ __pycache__/
 node_modules/
 dist/
 *.tsbuildinfo
+
+web/test-results/
+web/playwright-report/
+release/
