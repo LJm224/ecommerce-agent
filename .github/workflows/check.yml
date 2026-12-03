@@ -1,0 +1,23 @@
+name: Foundation checks
+on: [push, pull_request]
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -c constraints.txt -r requirements-dev.in
+      - run: python -m pytest -q
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci && npm run build
+        working-directory: web
+      - run: docker compose config --quiet
+      - name: PostgreSQL integration smoke
+        run: |
+          docker compose up -d --build api
+          curl --retry 40 --retry-delay 2 --retry-all-errors -fsS http://localhost:8000/api/v1/orders/DEMO-1001
+          docker compose exec -T db psql -U demo -d ecommerce -c 'SELECT vector_dims(ARRAY[1,2]::vector);'

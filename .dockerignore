@@ -1,0 +1,9 @@
+**
+!requirements.in
+!constraints.txt
+!alembic.ini
+!migrations
+!migrations/**
+!server
+!server/**
+**/__pycache__
